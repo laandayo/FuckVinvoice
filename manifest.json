@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "V-Invoice Viettel AutoFill",
+  "version": "2.3.0",
+  "description": "Tự động điền chi tiết hóa đơn S-Invoice từ dữ liệu phân tách bằng dấu ; hoặc copy từ Excel (chia 1,08, giữ 2 số thập phân).",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "V-Invoice AutoFill"
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>V-Invoice AutoFill</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 400px;
+      margin: 0;
+      padding: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: #b91c1c;
+    }
+    .row {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    textarea {
+      width: 100%;
+      height: 140px;
+      box-sizing: border-box;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      resize: vertical;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .opts {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .btns {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    #btnFill {
+      background: #dc2626;
+      color: #fff;
+    }
+    #btnFill:hover {
+      background: #b91c1c;
+    }
+    #btnClear {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .hint {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+    #status {
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 12px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h3>V-Invoice AutoFill (v2.3)</h3>
+
+  <div class="row">
+    <label for="csvFile">1. Nạp từ file CSV / TXT (.csv, .txt)</label>
+    <input type="file" id="csvFile" accept=".csv,.txt" />
+  </div>
+
+  <div class="row">
+    <label for="rawLines">2. Hoặc dán dữ liệu (dấu ";" hoặc copy 4 cột từ Excel)</label>
+    <textarea id="rawLines" placeholder="Tên hàng hóa;ĐVT;Số lượng;Đơn giá gốc
+Giấy A4;Ram;95;70000
+Giấy One;Ram;2;85000"></textarea>
+    <div class="hint">
+      Hỗ trợ 4 cột (tự chia <b>1,08</b> & giữ 2 số lẻ): <code>Tên;ĐVT;SL;ĐơnGiáGốc</code><br/>
+      Hoặc 5 cột: <code>Tên;ĐVT;SL;ĐơnGiáGốc;GhiChú</code> (hỗ trợ cả copy trực tiếp từ Excel).
+    </div>
+  </div>
+
+  <div class="opts">
+    <label style="font-weight: normal; margin: 0;">
+      <input type="checkbox" id="divideTax" checked /> Chia đơn giá cho 1,08
+    </label>
+    <label style="font-weight: normal; margin: 0;">
+      <input type="checkbox" id="useComma" checked /> Dấu phẩy ","
+    </label>
+  </div>
+
+  <div class="btns">
+    <button id="btnFill">Điền vào hóa đơn</button>
+    <button id="btnClear" type="button">Xóa dữ liệu</button>
+  </div>
+
+  <div id="status">Sẵn sàng. Mở trang lập hóa đơn rồi bấm "Điền vào hóa đơn".</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
